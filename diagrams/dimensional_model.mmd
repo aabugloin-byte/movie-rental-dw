@@ -1,0 +1,114 @@
+erDiagram
+    DIM_DATE ||--o{ FACT_RENTAL : "rental_date_key"
+    DIM_DATE ||--o{ FACT_RENTAL : "return_date_key"
+    DIM_DATE ||--o{ FACT_PAYMENT : "payment_date_key"
+    DIM_DATE ||--o{ FACT_INVENTORY_SNAPSHOT : "snapshot_date_key"
+    DIM_CUSTOMER ||--o{ FACT_RENTAL : customer_key
+    DIM_CUSTOMER ||--o{ FACT_PAYMENT : customer_key
+    DIM_FILM ||--o{ FACT_RENTAL : film_key
+    DIM_FILM ||--o{ FACT_PAYMENT : film_key
+    DIM_FILM ||--o{ FACT_INVENTORY_SNAPSHOT : film_key
+    DIM_STORE ||--o{ FACT_RENTAL : store_key
+    DIM_STORE ||--o{ FACT_PAYMENT : store_key
+    DIM_STORE ||--o{ FACT_INVENTORY_SNAPSHOT : store_key
+    DIM_STAFF ||--o{ FACT_RENTAL : staff_key
+    DIM_STAFF ||--o{ FACT_PAYMENT : staff_key
+    DIM_LOCATION ||--o{ DIM_CUSTOMER : location_key
+    DIM_LOCATION ||--o{ DIM_STORE : location_key
+    DIM_FILM ||--o{ BRIDGE_FILM_ACTOR : film_key
+    DIM_ACTOR ||--o{ BRIDGE_FILM_ACTOR : actor_key
+
+    FACT_RENTAL {
+        int rental_key PK
+        int rental_id "degenerate"
+        int rental_date_key FK
+        int return_date_key FK
+        int customer_key FK
+        int film_key FK
+        int store_key FK
+        int staff_key FK
+        int rental_count
+        int rental_duration_days_actual
+        bool is_returned
+        bool is_late
+        int days_late
+    }
+    FACT_PAYMENT {
+        int payment_key PK
+        int payment_id "degenerate"
+        int rental_id "degenerate"
+        int payment_date_key FK
+        int customer_key FK
+        int staff_key FK
+        int store_key FK
+        int film_key FK
+        decimal amount
+        int payment_count
+    }
+    FACT_INVENTORY_SNAPSHOT {
+        int snapshot_date_key PK
+        int film_key PK
+        int store_key PK
+        int copies_total
+        int copies_rented_out
+        int copies_available
+    }
+    DIM_DATE {
+        int date_key PK
+        date full_date
+        int month_number
+        int quarter_number
+        int year_number
+        bool is_weekend
+    }
+    DIM_CUSTOMER {
+        int customer_key PK
+        int customer_id UK
+        string full_name
+        string email
+        bool is_active
+        int location_key FK
+        date effective_from
+        date effective_to
+        bool is_current
+    }
+    DIM_FILM {
+        int film_key PK
+        int film_id UK
+        string title
+        string category_name
+        string language_name
+        string rating
+        int length_minutes
+        int rental_duration_days
+        decimal rental_rate
+    }
+    DIM_ACTOR {
+        int actor_key PK
+        int actor_id UK
+        string full_name
+    }
+    BRIDGE_FILM_ACTOR {
+        int film_key PK
+        int actor_key PK
+    }
+    DIM_STORE {
+        int store_key PK
+        int store_id UK
+        string manager_name
+        int location_key FK
+    }
+    DIM_STAFF {
+        int staff_key PK
+        int staff_id UK
+        string full_name
+        bool is_current
+    }
+    DIM_LOCATION {
+        int location_key PK
+        int address_id UK
+        string address
+        string district
+        string city
+        string country
+    }
